@@ -1,0 +1,32 @@
+services:
+  backend:
+    build: ./backend
+    container_name: gemscan-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - DB_HOST=db
+      - DB_NAME=gemscan
+      - DB_USER=gemuser
+      - DB_PASSWORD=gempass
+    depends_on:
+      - db
+    volumes:
+      - ./backend:/app
+
+  db:
+    image: postgres:16
+    container_name: gemscan-db
+    environment:
+      POSTGRES_USER: gemuser
+      POSTGRES_PASSWORD: gempass
+      POSTGRES_DB: gemscan
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  db_data:

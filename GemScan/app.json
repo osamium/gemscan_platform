@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "GemScan",
+    "slug": "GemScan",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#111827"
+      },
+      "package": "app.vercel.cad.diagnosis.web",
+      "navigationBar": {
+        "backgroundColor": "#111827",
+        "barStyle": "light-content"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "7aa50775-1ed8-4aa0-96c6-fc223380e4bf"
+      }
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}
